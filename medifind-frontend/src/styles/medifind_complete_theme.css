@@ -1,0 +1,105 @@
+/* ============================================================
+   MEDIFIND UNIFIED THEME SYSTEM — Care Canvas
+   Bridges page context → styled-components theme tokens
+   ============================================================ */
+
+:root {
+  --theme-bg-primary: var(--bg-main);
+  --theme-bg-gradient: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-surface) 100%);
+  --theme-primary: var(--primary);
+  --theme-secondary: var(--accent);
+  --theme-accent: var(--accent);
+  --theme-text-primary: var(--text-primary);
+  --theme-text-secondary: var(--text-secondary);
+  --theme-text-light: var(--text-primary);
+  --theme-glass-bg: rgba(27, 41, 66, 0.75);
+  --theme-glass-border: var(--border);
+  --theme-shadow: var(--shadow-lg);
+}
+
+/* Sync theme bridge tokens when page context changes */
+body[data-theme="login"], [data-page="login"] {
+  --theme-primary: #10B981;
+  --theme-secondary: #06B6D4;
+}
+
+body[data-theme="home"], [data-page="home"] {
+  --theme-primary: #10B981;
+  --theme-secondary: #06B6D4;
+}
+
+body[data-theme="pharmacies"], [data-page="pharmacies"] {
+  --theme-primary: #06B6D4;
+  --theme-secondary: #0891B2;
+}
+
+body[data-theme="emergency"], [data-page="emergency"] {
+  --theme-primary: #EF4444;
+  --theme-secondary: #F2994A;
+}
+
+body[data-theme="details"], [data-page="details"] {
+  --theme-primary: #8B5CF6;
+  --theme-secondary: #7C3AED;
+}
+
+body[data-theme="tracking"], [data-page="tracking"] {
+  --theme-primary: #06B6D4;
+  --theme-secondary: #0891B2;
+}
+
+body[data-theme="profile"], [data-page="profile"] {
+  --theme-primary: #8B5CF6;
+  --theme-secondary: #7C3AED;
+}
+
+body[data-theme="admin"], [data-page="admin"] {
+  --theme-primary: #F59E0B;
+  --theme-secondary: #D97706;
+}
+
+/* Dark mode bridge */
+body.dark-theme {
+  --theme-bg-primary: var(--bg-main);
+  --theme-bg-gradient: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-surface) 100%);
+  --theme-text-light: #F8FAFC;
+  --theme-glass-bg: rgba(27, 41, 66, 0.75);
+  --theme-glass-border: var(--border);
+}
+
+/* UX polish — focus rings for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Care Canvas card lift on interactive surfaces */
+.care-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.care-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Emergency pulse badge — visible on light backgrounds */
+.emergency-pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+  animation: emergency-pulse-ring 2s infinite;
+}
+
+@keyframes emergency-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
