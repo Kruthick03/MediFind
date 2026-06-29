@@ -1,6 +1,6 @@
 import React from 'react';
 import { 
-  Heart, ShieldCheck, Cpu, Globe, HelpCircle, Activity, Award, Mail, Phone, Users, AlertTriangle 
+  Heart, ShieldCheck, Cpu, Globe, HelpCircle, Activity, Award, Mail, Phone, Users, AlertTriangle, MapPin 
 } from 'lucide-react';
 
 const About = () => {
