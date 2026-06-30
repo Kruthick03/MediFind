@@ -10,7 +10,7 @@ const API = axios.create({
 // ── Request Interceptor — inject JWT ─────────────────────────
 API.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('medifind_token');
+    const token = sessionStorage.getItem('medifind_token');
     if (token) config.headers['Authorization'] = `Bearer ${token}`;
     return config;
   },
@@ -26,8 +26,8 @@ API.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      localStorage.removeItem('medifind_token');
-      localStorage.removeItem('medifind_user');
+      sessionStorage.removeItem('medifind_token');
+      sessionStorage.removeItem('medifind_user');
       window.dispatchEvent(new CustomEvent('medifind:unauthorized'));
     }
     return Promise.reject(error);

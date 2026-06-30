@@ -93,9 +93,15 @@ const containerStyle = {
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 
 /** Generates a Google Maps Directions URL */
-export const getDirectionsUrl = (userLat, userLng, destLat, destLng) => {
-  if (userLat && userLng) {
+export const getDirectionsUrl = (userLat, userLng, destLat, destLng, address = '') => {
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+  const isGoogleMapsIntegrated = apiKey && apiKey !== "YOUR_KEY_HERE" && apiKey.trim() !== "";
+
+  if (isGoogleMapsIntegrated && userLat && userLng) {
     return `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${destLat},${destLng}&travelmode=driving`;
+  }
+  if (address) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   }
   return `https://www.google.com/maps/search/?api=1&query=${destLat},${destLng}`;
 };
@@ -415,7 +421,8 @@ function GoogleMapWrapper(props) {
                       userLocation?.lat,
                       userLocation?.lng,
                       active.latitude,
-                      active.longitude
+                      active.longitude,
+                      active.name + ", " + active.address + (active.city ? ", " + active.city : "") + (active.state ? ", " + active.state : "") + (active.pincode ? " - " + active.pincode : "")
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -617,7 +624,8 @@ function FallbackRadarMap({
                       userLocation?.lat,
                       userLocation?.lng,
                       active.latitude,
-                      active.longitude
+                      active.longitude,
+                      active.name + ", " + active.address + (active.city ? ", " + active.city : "") + (active.state ? ", " + active.state : "") + (active.pincode ? " - " + active.pincode : "")
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

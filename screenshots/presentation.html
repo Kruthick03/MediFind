@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MediFind – Final Year Project Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0B1220;
+    --navy2:   #141E30;
+    --card:    #1B263B;
+    --input:   #24344D;
+    --hover:   #2A3D5B;
+    --border:  #314867;
+    --blue:    #2D9CDB;
+    --blue2:   #1a7bbf;
+    --green:   #27AE60;
+    --emerald: #10B981;
+    --amber:   #F2994A;
+    --red:     #EB5757;
+    --text:    #F8FAFC;
+    --muted:   #A8B3CF;
+    --dim:     #6B7FA3;
+  }
+
+  html, body {
+    font-family: 'Inter', sans-serif;
+    background: #050A12;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── CONTROLS ─── */
+  .controls {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(11,18,32,0.97);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 28px;
+    backdrop-filter: blur(16px);
+  }
+  .controls-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px;
+  }
+  .controls-logo .dot {
+    width: 30px; height: 30px; border-radius: 7px;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .controls-nav { display: flex; align-items: center; gap: 6px; }
+  .btn-nav {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 15px; border-radius: 7px; cursor: pointer; font-size: 13px;
+    font-family: 'Inter', sans-serif; font-weight: 500; transition: all 0.2s;
+  }
+  .btn-nav:hover { background: var(--hover); border-color: var(--blue); color: var(--blue); }
+  .btn-nav.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn-print {
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    border: none; color: #fff; padding: 7px 18px; border-radius: 7px;
+    cursor: pointer; font-size: 13px; font-family: 'Inter', sans-serif;
+    font-weight: 600; transition: opacity 0.2s;
+  }
+  .btn-print:hover { opacity: 0.85; }
+  .slide-counter { font-size: 12px; color: var(--muted); margin-right: 6px; }
+
+  /* ── SLIDE WRAPPER ─── */
+  .slides-wrapper { padding-top: 65px; }
+  .slide {
+    width: 1280px; height: 720px;
+    margin: 36px auto; border-radius: 18px; overflow: hidden;
+    position: relative; display: none;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8), 0 0 0 1px var(--border);
+  }
+  .slide.visible { display: flex; }
+  .slide { animation: fadeSlide 0.3s ease; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SHARED SLIDE HEADER ─── */
+  .slide-header {
+    padding: 28px 52px 0;
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+  }
+  .slide-tag {
+    font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase;
+    font-weight: 700; color: var(--blue);
+    background: rgba(45,156,219,0.1); border: 1px solid rgba(45,156,219,0.25);
+    padding: 3px 11px; border-radius: 100px;
+  }
+  .slide-title {
+    font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; color: var(--text);
+  }
+  .slide-subtitle {
+    font-size: 12px; color: var(--dim); margin-left: auto; font-style: italic;
+  }
+
+  /* ── SHARED FOOTER ─── */
+  .slide-footer {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 36px;
+    background: rgba(11,18,32,0.92); border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 30px; z-index: 10; backdrop-filter: blur(8px);
+  }
+  .slide-footer-brand { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; color: var(--blue); }
+  .slide-footer-num { font-size: 11px; color: var(--dim); }
+
+  /* ══ SLIDE 1 – TITLE ══ */
+  #s1 {
+    background: linear-gradient(135deg, #050A12 0%, #0B1220 40%, #0d1f3a 100%);
+    flex-direction: row;
+  }
+  #s1::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(45,156,219,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,156,219,0.05) 1px, transparent 1px);
+    background-size: 55px 55px;
+  }
+  #s1::after {
+    content: ''; position: absolute;
+    width: 550px; height: 550px; top: -180px; right: -120px;
+    background: radial-gradient(circle, rgba(45,156,219,0.15) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+
+  .s1-left {
+    flex: 0 0 54%; padding: 52px 52px; position: relative; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .s1-logo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .s1-logo-icon {
+    width: 68px; height: 68px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    display: flex; align-items: center; justify-content: center; font-size: 32px;
+    box-shadow: 0 8px 28px rgba(45,156,219,0.4);
+  }
+  .s1-logo-text {
+    font-family: 'Poppins', sans-serif; font-size: 40px; font-weight: 800;
+    background: linear-gradient(135deg, #fff 30%, var(--blue) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .s1-tagline {
+    font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--emerald); letter-spacing: 0.4px; margin-bottom: 20px;
+  }
+  .s1-intro {
+    font-size: 14px; color: var(--muted); line-height: 1.75;
+    max-width: 440px; margin-bottom: 32px;
+    border-left: 3px solid var(--blue); padding-left: 16px;
+  }
+  .s1-meta { display: flex; flex-direction: column; gap: 10px; }
+  .s1-meta-item { display: flex; align-items: center; gap: 10px; }
+  .s1-meta-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+  }
+  .s1-meta-label { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.6px; }
+  .s1-meta-value { font-size: 13px; color: var(--text); font-weight: 600; }
+
+  .s1-right {
+    flex: 1; padding: 36px 36px 56px 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .s1-screenshot-frame {
+    width: 100%; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 56px rgba(0,0,0,0.6), 0 0 0 1px rgba(45,156,219,0.15);
+  }
+  .s1-screenshot-frame img {
+    width: 100%; display: block; object-fit: cover; max-height: 350px; object-position: top;
+  }
+  .s1-stats-row { display: flex; gap: 10px; margin-top: 18px; width: 100%; }
+  .s1-stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1;
+  }
+  .s1-stat-num { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; color: var(--blue); }
+  .s1-stat-lbl { font-size: 10px; color: var(--dim); }
+
+  /* ══ SLIDE 2 – PROBLEM STATEMENT ══ */
+  #s2 { background: var(--navy); flex-direction: column; }
+
+  .s2-body {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    padding: 20px 52px 48px;
+  }
+
+  .problem-panel {
+    background: rgba(235,87,87,0.06); border: 1px solid rgba(235,87,87,0.2);
+    border-radius: 14px; padding: 22px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .problem-panel-title {
+    font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700;
+    color: var(--red); display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+  }
+
+  .p-item {
+    background: rgba(235,87,87,0.05); border: 1px solid rgba(235,87,87,0.12);
+    border-radius: 10px; padding: 12px 14px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .p-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(235,87,87,0.2); color: var(--red);
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .p-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .p-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  .impact-panel {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .impact-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .impact-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .impact-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .impact-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .objective-card {
+    background: rgba(39,174,96,0.06); border: 1px solid rgba(39,174,96,0.2);
+    border-radius: 14px; padding: 18px 20px; flex: 1;
+  }
+  .objective-title {
+    font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700;
+    color: var(--green); margin-bottom: 12px;
+  }
+  .obj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .obj-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text); font-weight: 500;
+  }
+  .obj-check {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--green);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px;
+  }
+
+  /* ══ SLIDE 3 – SOLUTION & FEATURES ══ */
+  #s3 { background: var(--navy2); flex-direction: column; }
+
+  .s3-body {
+    flex: 1; display: flex; padding: 16px 52px 48px; gap: 24px;
+  }
+
+  .s3-flow {
+    flex: 0 0 210px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px;
+  }
+  .flow-title {
+    font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.8px;
+    font-weight: 600; margin-bottom: 12px;
+  }
+  .flow-node {
+    width: 170px; border-radius: 10px; padding: 10px 16px; text-align: center;
+    font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  }
+  .flow-node.active  { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .flow-node.success { background: var(--green); border-color: var(--green); color: #fff; }
+  .flow-arr { color: var(--blue); font-size: 16px; padding: 3px 0; line-height: 1; }
+
+  .s3-features {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start;
+  }
+  .feat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .feat-card:hover { border-color: var(--blue); }
+  .feat-icon {
+    width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    background: rgba(45,156,219,0.1); border: 1px solid rgba(45,156,219,0.2);
+  }
+  .feat-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .feat-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* ══ SLIDE 4 – ARCHITECTURE ══ */
+  #s4 { background: var(--navy); flex-direction: column; }
+
+  .s4-body {
+    flex: 1; display: flex; padding: 16px 52px 48px; gap: 28px;
+  }
+  .s4-arch {
+    flex: 0 0 360px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+  }
+  .arch-title { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 12px; }
+
+  .arch-layer {
+    width: 100%; border-radius: 12px; padding: 13px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .layer-react  { background: rgba(97,218,251,0.07); border: 1.5px solid rgba(97,218,251,0.3); }
+  .layer-axios  { background: rgba(45,156,219,0.07); border: 1.5px solid rgba(45,156,219,0.25); }
+  .layer-spring { background: rgba(39,174,96,0.07);  border: 1.5px solid rgba(39,174,96,0.25); }
+  .layer-jwt    { background: rgba(242,153,74,0.07); border: 1.5px solid rgba(242,153,74,0.25); }
+  .layer-db     { background: rgba(51,103,145,0.1);  border: 1.5px dashed rgba(51,103,145,0.4); }
+
+  .arch-icon { font-size: 22px; flex-shrink: 0; }
+  .arch-name { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; }
+  .arch-sub  { font-size: 10px; color: var(--dim); margin-top: 2px; }
+  .arch-arr  { color: var(--dim); font-size: 14px; padding: 3px 0; }
+
+  .s4-stack {
+    flex: 1; display: flex; flex-direction: column; gap: 14px; justify-content: center;
+  }
+  .stack-section-title {
+    font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700;
+    color: var(--text); margin-bottom: 4px;
+  }
+  .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .tech-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tech-card-icon { font-size: 20px; }
+  .tech-card-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .tech-card-desc { font-size: 10px; color: var(--dim); }
+
+  .api-chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .api-chip {
+    background: rgba(45,156,219,0.08); border: 1px solid rgba(45,156,219,0.2);
+    border-radius: 7px; padding: 5px 10px; font-size: 11px; color: var(--blue); font-weight: 600;
+  }
+
+  /* ══ SLIDE 5 – DEMO ══ */
+  #s5 { background: var(--navy2); flex-direction: column; }
+
+  .s5-body {
+    flex: 1; display: flex; padding: 14px 40px 48px; gap: 18px;
+  }
+  .s5-screens {
+    flex: 1; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: 1fr 1fr; gap: 10px;
+  }
+  .sc-card {
+    border-radius: 11px; overflow: hidden; border: 1px solid var(--border);
+    position: relative; background: var(--card);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4); transition: transform 0.2s, border-color 0.2s;
+  }
+  .sc-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .sc-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .sc-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg,rgba(11,18,32,0.95) 0%,transparent 100%);
+    padding: 16px 8px 7px; font-size: 10px; font-weight: 700; text-align: center; color: var(--text);
+  }
+  .sc-badge {
+    position: absolute; top: 6px; left: 6px;
+    background: rgba(11,18,32,0.85); border: 1px solid var(--border);
+    border-radius: 5px; padding: 2px 6px; font-size: 8px; font-weight: 700;
+    color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .s5-roles {
+    flex: 0 0 210px; display: flex; flex-direction: column; gap: 12px; justify-content: center;
+  }
+  .role-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .role-title {
+    font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .role-list { list-style: none; }
+  .role-list li {
+    font-size: 11px; color: var(--muted); padding: 2px 0;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .role-list li::before { content: '›'; color: var(--blue); font-size: 12px; font-weight: 700; }
+
+  /* ══ SLIDE 6 – CONCLUSION ══ */
+  #s6 {
+    background: linear-gradient(135deg, #050A12 0%, #0B1220 50%, #0d1f3a 100%);
+    flex-direction: column;
+  }
+  #s6::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 15% 85%, rgba(39,174,96,0.1) 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(45,156,219,0.1) 0%, transparent 45%);
+  }
+  .s6-inner { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+  .s6-body {
+    flex: 1; display: flex; padding: 18px 52px 0; gap: 24px;
+  }
+  .s6-ach {
+    flex: 1; background: rgba(39,174,96,0.05); border: 1px solid rgba(39,174,96,0.2);
+    border-radius: 14px; padding: 22px;
+  }
+  .s6-fut {
+    flex: 1; background: rgba(45,156,219,0.05); border: 1px solid rgba(45,156,219,0.2);
+    border-radius: 14px; padding: 22px;
+  }
+  .s6-col-title {
+    font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 7px;
+  }
+  .s6-col-title.ach { color: var(--green); }
+  .s6-col-title.fut { color: var(--blue); }
+  .ach-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 6px;
+    background: rgba(39,174,96,0.05);
+  }
+  .ach-check {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--green);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; margin-top: 1px;
+  }
+  .ach-text { font-size: 12px; color: var(--text); font-weight: 500; line-height: 1.4; }
+  .ach-sub  { font-size: 10px; color: var(--dim); margin-top: 2px; }
+  .fut-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 6px;
+    background: rgba(45,156,219,0.05);
+  }
+  .fut-icon {
+    width: 22px; height: 22px; border-radius: 6px; background: rgba(45,156,219,0.15);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 1px;
+  }
+  .fut-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .fut-label { font-weight: 600; color: var(--text); }
+
+  .s6-footer-panel {
+    padding: 20px 52px 32px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .s6-thankyou {
+    font-family: 'Poppins', sans-serif; font-size: 30px; font-weight: 800;
+    background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .s6-qa {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 24px; text-align: center;
+  }
+  .s6-qa-title { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
+  .s6-qa-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+  /* ── PRINT ── */
+  @media print {
+    .controls { display: none; }
+    .slides-wrapper { padding-top: 0; }
+    .slide {
+      display: flex !important; margin: 0; width: 297mm; height: 167mm;
+      border-radius: 0; box-shadow: none; page-break-after: always; break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── CONTROLS ── -->
+<div class="controls">
+  <div class="controls-logo">
+    <div class="dot">💊</div>
+    MediFind – Project Presentation
+  </div>
+  <div class="controls-nav">
+    <span class="slide-counter" id="counter">Slide 1 / 6</span>
+    <button class="btn-nav" onclick="go(1)" id="b1">1. Title</button>
+    <button class="btn-nav" onclick="go(2)" id="b2">2. Problem</button>
+    <button class="btn-nav" onclick="go(3)" id="b3">3. Solution</button>
+    <button class="btn-nav" onclick="go(4)" id="b4">4. Architecture</button>
+    <button class="btn-nav" onclick="go(5)" id="b5">5. Demo</button>
+    <button class="btn-nav" onclick="go(6)" id="b6">6. Conclusion</button>
+    <button class="btn-nav" onclick="prev()">◀</button>
+    <button class="btn-nav" onclick="next()">▶</button>
+    <button class="btn-print" onclick="window.print()">🖨 Export PDF</button>
+  </div>
+</div>
+
+<div class="slides-wrapper">
+
+  <!-- ════ SLIDE 1 – TITLE ════ -->
+  <div class="slide visible" id="s1">
+    <div class="s1-left">
+      <div class="s1-logo-row">
+        <div class="s1-logo-icon">💊</div>
+        <div class="s1-logo-text">MediFind</div>
+      </div>
+      <div class="s1-tagline">Hyperlocal Emergency Medicine Availability Network</div>
+
+      <p class="s1-intro">
+        In India, patients in medical emergencies often spend hours visiting multiple pharmacies searching for specific medicines — losing critical time when it matters most. <strong style="color:var(--text)">MediFind</strong> solves this with a centralized, location-aware platform that instantly shows real-time medicine availability at nearby pharmacies, enables online reservations, and manages complete pharmacy inventory through a secure, role-based web application.
+      </p>
+
+      <div class="s1-meta">
+        <div class="s1-meta-item">
+          <div class="s1-meta-icon">👨‍💻</div>
+          <div>
+            <div class="s1-meta-label">Developed By</div>
+            <div class="s1-meta-value">M. Kruthick</div>
+          </div>
+        </div>
+        <div class="s1-meta-item">
+          <div class="s1-meta-icon">🏛</div>
+          <div>
+            <div class="s1-meta-label">Department</div>
+            <div class="s1-meta-value">Computer Science &amp; Engineering</div>
+          </div>
+        </div>
+        <div class="s1-meta-item">
+          <div class="s1-meta-icon">📘</div>
+          <div>
+            <div class="s1-meta-label">Project Type</div>
+            <div class="s1-meta-value">Full-Stack Healthcare Web Application</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s1-right">
+      <div class="s1-screenshot-frame">
+        <img src="Public/01_Home.png" alt="MediFind Home" />
+      </div>
+      <div class="s1-stats-row">
+        <div class="s1-stat"><div class="s1-stat-num">3</div><div class="s1-stat-lbl">User Roles</div></div>
+        <div class="s1-stat"><div class="s1-stat-num">28+</div><div class="s1-stat-lbl">App Screens</div></div>
+        <div class="s1-stat"><div class="s1-stat-num">REST</div><div class="s1-stat-lbl">API Design</div></div>
+        <div class="s1-stat"><div class="s1-stat-num">JWT</div><div class="s1-stat-lbl">Auth Security</div></div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="slide-footer-brand">💊 MediFind – M. Kruthick</span>
+      <span class="slide-footer-num">Slide 1 / 6 — Title</span>
+    </div>
+  </div>
+
+  <!-- ════ SLIDE 2 – PROBLEM STATEMENT ════ -->
+  <div class="slide" id="s2">
+    <div class="slide-header">
+      <span class="slide-tag">Slide 02</span>
+      <h2 class="slide-title">Problem Statement</h2>
+      <span class="slide-subtitle">Why MediFind was built</span>
+    </div>
+
+    <div class="s2-body">
+      <div class="problem-panel">
+        <div class="problem-panel-title">⚠️ Real-World Healthcare Challenges</div>
+
+        <div class="p-item">
+          <div class="p-num">1</div>
+          <div>
+            <div class="p-title">Emergency Medicine Unavailability</div>
+            <div class="p-desc">When patients need urgent medicine — for cardiac arrest, diabetic shock, or infection — they are forced to physically visit multiple pharmacies, wasting time that could be life-critical. There is no way to check stock without going there.</div>
+          </div>
+        </div>
+
+        <div class="p-item">
+          <div class="p-num">2</div>
+          <div>
+            <div class="p-title">No Centralized Medicine Inventory Platform</div>
+            <div class="p-desc">Pharmacies operate in silos. Patients, doctors, and caregivers have no single online platform that shows which pharmacy in their locality has a specific medicine and in what quantity.</div>
+          </div>
+        </div>
+
+        <div class="p-item">
+          <div class="p-num">3</div>
+          <div>
+            <div class="p-title">Pharmacy Owners Lack Digital Tools</div>
+            <div class="p-desc">Most small-to-mid pharmacies manage inventory on paper or basic spreadsheets. They have no system to list their stock online, track reservations, or generate reports.</div>
+          </div>
+        </div>
+
+        <div class="p-item">
+          <div class="p-num">4</div>
+          <div>
+            <div class="p-title">No Role-Based Access in Existing Solutions</div>
+            <div class="p-desc">Existing apps treat all users the same. There is no differentiation between a patient searching medicines, a pharmacist managing stock, or an administrator overseeing the platform.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="impact-panel">
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(235,87,87,0.12);">⏱</div>
+          <div>
+            <div class="impact-title">Lost Time = Lost Lives</div>
+            <div class="impact-desc">A 15–30 minute delay finding medicine during a cardiac or respiratory emergency can be fatal. The physical search process is entirely avoidable with digital availability data.</div>
+          </div>
+        </div>
+
+        <div class="impact-card">
+          <div class="impact-icon" style="background:rgba(242,153,74,0.12);">📊</div>
+          <div>
+            <div class="impact-title">Fragmented Pharmacy Ecosystem</div>
+            <div class="impact-desc">India has 900,000+ registered pharmacies. Without a unified digital network, patients, owners, and regulators cannot efficiently coordinate on stock, availability, or reservations.</div>
+          </div>
+        </div>
+
+        <div class="objective-card">
+          <div class="objective-title">✅ Project Objective</div>
+          <div class="obj-row">
+            <div class="obj-item"><div class="obj-check">✓</div> Real-time medicine search</div>
+            <div class="obj-item"><div class="obj-check">✓</div> GPS-based pharmacy locator</div>
+            <div class="obj-item"><div class="obj-check">✓</div> Online medicine reservation</div>
+            <div class="obj-item"><div class="obj-check">✓</div> Pharmacy inventory system</div>
+            <div class="obj-item"><div class="obj-check">✓</div> Role-based access control</div>
+            <div class="obj-item"><div class="obj-check">✓</div> Admin control panel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="slide-footer-brand">💊 MediFind – M. Kruthick</span>
+      <span class="slide-footer-num">Slide 2 / 6 — Problem Statement</span>
+    </div>
+  </div>
+
+  <!-- ════ SLIDE 3 – SOLUTION & FEATURES ════ -->
+  <div class="slide" id="s3">
+    <div class="slide-header">
+      <span class="slide-tag">Slide 03</span>
+      <h2 class="slide-title">Proposed Solution &amp; Implemented Features</h2>
+      <span class="slide-subtitle">What MediFind delivers</span>
+    </div>
+
+    <div class="s3-body">
+      <div class="s3-flow">
+        <div class="flow-title">User Workflow</div>
+        <div class="flow-node active">👤 Patient</div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-node">🔍 Search Medicine</div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-node">📍 Select Pharmacy</div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-node">📦 Reserve Stock</div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-node success">✅ Medicine Secured</div>
+      </div>
+
+      <div class="s3-features">
+        <div class="feat-card">
+          <div class="feat-icon">🔍</div>
+          <div>
+            <div class="feat-name">Medicine Search Engine</div>
+            <div class="feat-desc">Patients search medicines by name. Results show real-time stock at pharmacies sorted by proximity using Haversine distance calculation against their GPS coordinates.</div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📍</div>
+          <div>
+            <div class="feat-name">Nearby Pharmacy Locator</div>
+            <div class="feat-desc">GPS-based locator shows pharmacies within a configurable radius on an interactive map. Includes open/close status, operating hours, ratings, and directions.</div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📦</div>
+          <div>
+            <div class="feat-name">Medicine Reservation System</div>
+            <div class="feat-desc">Customers place a hold on medicines before physically collecting them. Pharmacy owners receive and manage reservation requests with PENDING → CONFIRMED → COMPLETED flow.</div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🗂</div>
+          <div>
+            <div class="feat-name">Pharmacy Inventory Management</div>
+            <div class="feat-desc">Pharmacy owners add medicines, update quantities, set prices, and define expiry dates. Inventory reflects live stock visible to searching patients.</div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🚨</div>
+          <div>
+            <div class="feat-name">Emergency SOS Pharmacy Finder</div>
+            <div class="feat-desc">Special emergency mode filters pharmacies open 24/7 in the patient's location. Designed for night emergencies where standard pharmacy hours do not apply.</div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⚙️</div>
+          <div>
+            <div class="feat-name">Admin Control Panel</div>
+            <div class="feat-desc">Admins manage all users, all pharmacies, review activity logs, generate reports, send notifications, and configure the entire platform from a dedicated dashboard.</div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔐</div>
+          <div>
+            <div class="feat-name">JWT Role-Based Authentication</div>
+            <div class="feat-desc">Three distinct roles — Customer, Pharmacy Owner, Admin — each with protected route guards. Login supports both username and email. Tokens expire and refresh securely.</div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">👨‍⚕️</div>
+          <div>
+            <div class="feat-name">Doctor Directory</div>
+            <div class="feat-desc">Public-facing doctor listing with specialization, contact, and availability. Admin-managed entries so patients can find and contact doctors directly from the platform.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="slide-footer-brand">💊 MediFind – M. Kruthick</span>
+      <span class="slide-footer-num">Slide 3 / 6 — Solution &amp; Features</span>
+    </div>
+  </div>
+
+  <!-- ════ SLIDE 4 – ARCHITECTURE ════ -->
+  <div class="slide" id="s4">
+    <div class="slide-header">
+      <span class="slide-tag">Slide 04</span>
+      <h2 class="slide-title">System Architecture &amp; Technology Stack</h2>
+      <span class="slide-subtitle">How it was built</span>
+    </div>
+
+    <div class="s4-body">
+      <div class="s4-arch">
+        <div class="arch-title">System Layers</div>
+
+        <div class="arch-layer layer-react">
+          <div class="arch-icon">⚛️</div>
+          <div>
+            <div class="arch-name" style="color:#61DAFB;">React + Vite — Frontend SPA</div>
+            <div class="arch-sub">Responsive dark UI · Role-based routing · Axios API client</div>
+          </div>
+        </div>
+        <div class="arch-arr">↕ HTTPS / REST API calls with JWT Bearer</div>
+
+        <div class="arch-layer layer-spring">
+          <div class="arch-icon">🍃</div>
+          <div>
+            <div class="arch-name" style="color:var(--green);">Spring Boot 3 — REST Backend</div>
+            <div class="arch-sub">MVC Controllers · Service Layer · JPA Repositories</div>
+          </div>
+        </div>
+        <div class="arch-arr">↕ Spring Security Filter Chain</div>
+
+        <div class="arch-layer layer-jwt">
+          <div class="arch-icon">🔐</div>
+          <div>
+            <div class="arch-name" style="color:var(--amber);">Spring Security + JWT</div>
+            <div class="arch-sub">Token validation · Role guards · BCrypt passwords</div>
+          </div>
+        </div>
+        <div class="arch-arr">↕ JPA / Hibernate ORM</div>
+
+        <div class="arch-layer layer-db">
+          <div class="arch-icon">🐘</div>
+          <div>
+            <div class="arch-name" style="color:#6fa8dc;">PostgreSQL Database</div>
+            <div class="arch-sub">Relational schema · Haversine spatial queries · Auto DDL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-stack">
+        <div class="stack-section-title">Technology Stack</div>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-card-icon">⚛️</div>
+            <div><div class="tech-card-name">React 18 + Vite 5</div><div class="tech-card-desc">Frontend SPA — fast build pipeline</div></div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon">🍃</div>
+            <div><div class="tech-card-name">Spring Boot 3.x</div><div class="tech-card-desc">Backend REST framework (Java 21)</div></div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon">🐘</div>
+            <div><div class="tech-card-name">PostgreSQL 15</div><div class="tech-card-desc">Relational DB with spatial support</div></div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon">🔐</div>
+            <div><div class="tech-card-name">JWT + Spring Security</div><div class="tech-card-desc">Stateless auth · Role enforcement</div></div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon">🗺</div>
+            <div><div class="tech-card-name">Google Maps API</div><div class="tech-card-desc">Pharmacy map · Directions · Geocoding</div></div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon">📡</div>
+            <div><div class="tech-card-name">Axios + REST</div><div class="tech-card-desc">HTTP client · JSON DTOs · CORS config</div></div>
+          </div>
+        </div>
+
+        <div class="stack-section-title" style="font-size:13px;">Implemented Technical Highlights</div>
+        <div class="api-chip-row">
+          <div class="api-chip">📐 Haversine Distance Query</div>
+          <div class="api-chip">🔒 BCrypt Password Hashing</div>
+          <div class="api-chip">🌐 CORS Configured</div>
+          <div class="api-chip">📋 JPA Auto DDL</div>
+          <div class="api-chip">📍 GPS Geolocation API</div>
+          <div class="api-chip">📊 Reservation State Machine</div>
+          <div class="api-chip">🗂 Data Seeder (DataInitializer)</div>
+          <div class="api-chip">📬 Email Integration</div>
+          <div class="api-chip">🎯 DTO Validation (@Valid)</div>
+          <div class="api-chip">🔎 Username+Email Login</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="slide-footer-brand">💊 MediFind – M. Kruthick</span>
+      <span class="slide-footer-num">Slide 4 / 6 — Architecture &amp; Tech Stack</span>
+    </div>
+  </div>
+
+  <!-- ════ SLIDE 5 – DEMO ════ -->
+  <div class="slide" id="s5">
+    <div class="slide-header">
+      <span class="slide-tag">Slide 05</span>
+      <h2 class="slide-title">Application Screenshots — Live Demo</h2>
+      <span class="slide-subtitle">28+ screens across 3 role portals</span>
+    </div>
+
+    <div class="s5-body">
+      <div class="s5-screens">
+        <div class="sc-card">
+          <img src="Auth/07_Login.png" alt="Login" />
+          <div class="sc-badge">AUTH</div>
+          <div class="sc-label">Sign In — Email or Username</div>
+        </div>
+        <div class="sc-card">
+          <img src="Customer/10_Customer_Dashboard.png" alt="Customer Dashboard" />
+          <div class="sc-badge">CUSTOMER</div>
+          <div class="sc-label">Customer Dashboard</div>
+        </div>
+        <div class="sc-card">
+          <img src="Customer/13_Customer_Nearby_Pharmacies.png" alt="Nearby Pharmacies" />
+          <div class="sc-badge">MAPS</div>
+          <div class="sc-label">Nearby Pharmacy Map</div>
+        </div>
+        <div class="sc-card">
+          <img src="Customer/11_Customer_Search.png" alt="Medicine Search" />
+          <div class="sc-badge">SEARCH</div>
+          <div class="sc-label">Medicine Search</div>
+        </div>
+        <div class="sc-card">
+          <img src="Pharmacy/16_Pharmacy_Dashboard.png" alt="Pharmacy Dashboard" />
+          <div class="sc-badge">PHARMACY</div>
+          <div class="sc-label">Pharmacy Owner Portal</div>
+        </div>
+        <div class="sc-card">
+          <img src="Admin/18_Admin_Dashboard.png" alt="Admin Dashboard" />
+          <div class="sc-badge">ADMIN</div>
+          <div class="sc-label">Admin Control Panel</div>
+        </div>
+      </div>
+
+      <div class="s5-roles">
+        <div class="role-card">
+          <div class="role-title">👤 Customer Portal</div>
+          <ul class="role-list">
+            <li>Search medicines by name</li>
+            <li>View nearby pharmacies on map</li>
+            <li>Check real-time stock levels</li>
+            <li>Reserve medicines online</li>
+            <li>Track reservation history</li>
+            <li>Emergency pharmacy finder</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <div class="role-title">🏥 Pharmacy Owner</div>
+          <ul class="role-list">
+            <li>Add / edit medicine inventory</li>
+            <li>Update stock quantities</li>
+            <li>Manage incoming reservations</li>
+            <li>View sales analytics</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <div class="role-title">⚙️ Admin</div>
+          <ul class="role-list">
+            <li>Manage all users &amp; pharmacies</li>
+            <li>Approve pharmacy registrations</li>
+            <li>Monitor activity logs</li>
+            <li>Send platform notifications</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="slide-footer-brand">💊 MediFind – M. Kruthick</span>
+      <span class="slide-footer-num">Slide 5 / 6 — Application Demo</span>
+    </div>
+  </div>
+
+  <!-- ════ SLIDE 6 – CONCLUSION ════ -->
+  <div class="slide" id="s6">
+    <div class="s6-inner">
+      <div class="slide-header">
+        <span class="slide-tag">Slide 06</span>
+        <h2 class="slide-title">Conclusion &amp; Future Scope</h2>
+      </div>
+
+      <div class="s6-body">
+        <div class="s6-ach">
+          <div class="s6-col-title ach">✅ What Was Implemented</div>
+          <div class="ach-item">
+            <div class="ach-check">✓</div>
+            <div><div class="ach-text">JWT Authentication with 3 Roles (Customer, Owner, Admin)</div><div class="ach-sub">Login using email or username — Spring Security + BCrypt</div></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-check">✓</div>
+            <div><div class="ach-text">Real-time Medicine Search with Proximity Ranking</div><div class="ach-sub">Haversine distance calculation — nearest pharmacy first</div></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-check">✓</div>
+            <div><div class="ach-text">GPS-based Nearby Pharmacy Locator with Google Maps</div><div class="ach-sub">High-accuracy geolocation · Interactive map · Directions</div></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-check">✓</div>
+            <div><div class="ach-text">Full Pharmacy Inventory Management System</div><div class="ach-sub">CRUD for medicines · expiry tracking · stock visibility</div></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-check">✓</div>
+            <div><div class="ach-text">Medicine Reservation with Status Tracking</div><div class="ach-sub">PENDING → CONFIRMED → COMPLETED state machine</div></div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-check">✓</div>
+            <div><div class="ach-text">Admin Panel — Users, Pharmacies, Reports, Logs</div><div class="ach-sub">Full platform oversight with analytics &amp; notifications</div></div>
+          </div>
+        </div>
+
+        <div class="s6-fut">
+          <div class="s6-col-title fut">🚀 Future Scope</div>
+          <div class="fut-item">
+            <div class="fut-icon">👨‍⚕️</div>
+            <div><div class="fut-text"><span class="fut-label">Doctor Appointment Module</span> — Book consultations directly via the platform, reducing the need to contact hospitals separately.</div></div>
+          </div>
+          <div class="fut-item">
+            <div class="fut-icon">📷</div>
+            <div><div class="fut-text"><span class="fut-label">OCR Prescription Upload</span> — Scan and auto-parse doctor prescriptions to automatically search and add medicines to cart.</div></div>
+          </div>
+          <div class="fut-item">
+            <div class="fut-icon">🤖</div>
+            <div><div class="fut-text"><span class="fut-label">AI Medicine Recommendation</span> — Suggest related generics and alternatives using NLP-based analysis of medicine categories.</div></div>
+          </div>
+          <div class="fut-item">
+            <div class="fut-icon">📱</div>
+            <div><div class="fut-text"><span class="fut-label">Android &amp; iOS Mobile App</span> — React Native or Flutter port with push notifications for reservation updates.</div></div>
+          </div>
+          <div class="fut-item">
+            <div class="fut-icon">🔄</div>
+            <div><div class="fut-text"><span class="fut-label">Real-Time WebSocket Sync</span> — Live inventory updates using WebSocket so patients see stock changes instantly without page reload.</div></div>
+          </div>
+          <div class="fut-item">
+            <div class="fut-icon">💳</div>
+            <div><div class="fut-text"><span class="fut-label">Integrated Online Payment</span> — Razorpay / Stripe integration to pre-pay for reserved medicines online.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s6-footer-panel">
+        <div>
+          <div class="s6-thankyou">Thank You 🙏</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:5px;">Presented by M. Kruthick · MediFind Healthcare Platform</div>
+        </div>
+        <div class="s6-qa">
+          <div class="s6-qa-title">❓ Questions &amp; Answers</div>
+          <div class="s6-qa-sub">Open for discussion</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="slide-footer-brand">💊 MediFind – M. Kruthick</span>
+      <span class="slide-footer-num">Slide 6 / 6 — Conclusion &amp; Future Scope</span>
+    </div>
+  </div>
+
+</div><!-- /slides-wrapper -->
+
+<script>
+  let current = 1;
+  const total = 6;
+
+  function go(n) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('visible'));
+    for (let i = 1; i <= total; i++) document.getElementById('b'+i)?.classList.remove('active');
+    document.getElementById('s' + n).classList.add('visible');
+    document.getElementById('b' + n).classList.add('active');
+    document.getElementById('counter').textContent = `Slide ${n} / ${total}`;
+    current = n;
+  }
+  function next() { if (current < total) go(current + 1); }
+  function prev() { if (current > 1) go(current - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prev();
+    if (e.key >= '1' && e.key <= '6') go(parseInt(e.key));
+  });
+  go(1);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import { getAuditLogs, getReservations, getInventories } from '../services/api';
 import { FileText, Clipboard, History, RefreshCw } from 'lucide-react';
 
 const Reports = ({ embedded = false, defaultReport = 'audit', showTabs = true }) => {
-  const userStr = localStorage.getItem('medifind_user');
+  const userStr = sessionStorage.getItem('medifind_user');
   const user = userStr ? JSON.parse(userStr) : null;
   const isOwner = user && user.role === 'PHARMACY_OWNER';
   const isAdmin = user && user.role === 'ADMIN';

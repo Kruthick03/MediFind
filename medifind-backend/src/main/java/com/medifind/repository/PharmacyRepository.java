@@ -13,7 +13,7 @@ import java.util.UUID;
 public interface PharmacyRepository extends JpaRepository<Pharmacy, UUID> {
 
     @Query(value = "SELECT p.id AS id, p.name AS name, p.phone AS phone, p.address AS address, p.city AS city, " +
-            "p.latitude AS latitude, p.longitude AS longitude, p.verified AS verified, " +
+            "p.state AS state, p.pincode AS pincode, p.latitude AS latitude, p.longitude AS longitude, p.verified AS verified, " +
             "p.open_time AS \"openTime\", p.close_time AS \"closeTime\", p.is_24_hour AS \"is24Hour\", " +
             "(SELECT COALESCE(AVG(r.rating * 1.0), 0.0) FROM pharmacy_reviews r WHERE r.pharmacy_id = p.id) AS \"averageRating\", " +
             "(6371 * acos(cos(radians(:latitude)) * cos(radians(p.latitude)) * " +

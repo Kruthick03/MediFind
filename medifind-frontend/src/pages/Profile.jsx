@@ -3,7 +3,7 @@ import { User, Mail, ShieldCheck, Landmark } from 'lucide-react';
 import { getPharmacies } from '../services/api';
 
 const Profile = () => {
-  const userStr = localStorage.getItem('medifind_user');
+  const userStr = sessionStorage.getItem('medifind_user');
   const user = userStr ? JSON.parse(userStr) : null;
 
   const [pharmacies, setPharmacies] = useState([]);

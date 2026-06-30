@@ -9,6 +9,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -32,12 +33,14 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .cors(Customizer.withDefaults())
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Public auth and websocket endpoints
-                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/me", "/ws-inventory/**").permitAll()
+                // Allow all OPTIONS preflight requests
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                // Public auth, websocket and error endpoints
+                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/me", "/ws-inventory/**", "/error").permitAll()
                 // Public GET endpoints for search and browse
                 .requestMatchers(HttpMethod.GET, "/api/medicines/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/variants/**").permitAll()
@@ -54,6 +57,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/doctors/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/doctors/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/doctors/**").hasRole("ADMIN")
+                // Pharmacy reviews — authenticated users can write reviews
+                .requestMatchers(HttpMethod.POST, "/api/pharmacies/*/reviews", "/api/pharmacy/*/reviews").authenticated()
                 // Pharmacy writes — ADMIN or PHARMACY_OWNER only
                 .requestMatchers(HttpMethod.POST, "/api/pharmacies/**", "/api/pharmacy/**").hasAnyRole("ADMIN", "PHARMACY_OWNER")
                 .requestMatchers(HttpMethod.PUT, "/api/pharmacies/**", "/api/pharmacy/**").hasAnyRole("ADMIN", "PHARMACY_OWNER")
@@ -72,8 +77,8 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173", "http://localhost:5174", "http://localhost:5175"));
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Cache-Control"));
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
+        configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setExposedHeaders(Arrays.asList("Authorization"));
         configuration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

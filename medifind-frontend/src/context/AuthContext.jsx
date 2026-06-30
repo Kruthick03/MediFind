@@ -33,8 +33,8 @@ export const AuthProvider = ({ children }) => {
   // ── Boot-time session validation ─────────────────────────────────────────
   useEffect(() => {
     const validateSession = async () => {
-      const storedToken = localStorage.getItem('medifind_token');
-      const storedUser  = localStorage.getItem('medifind_user');
+      const storedToken = sessionStorage.getItem('medifind_token');
+      const storedUser  = sessionStorage.getItem('medifind_user');
 
       if (!storedToken || !storedUser) {
         setIsLoading(false);
@@ -43,8 +43,8 @@ export const AuthProvider = ({ children }) => {
 
       // Step 1: Check if the token is expired by decoding exp claim
       if (isTokenExpired(storedToken)) {
-        localStorage.removeItem('medifind_token');
-        localStorage.removeItem('medifind_user');
+        sessionStorage.removeItem('medifind_token');
+        sessionStorage.removeItem('medifind_user');
         setIsLoading(false);
         return;
       }
@@ -58,8 +58,8 @@ export const AuthProvider = ({ children }) => {
 
         if (!res.ok) {
           // Backend rejected the token — clear it and force re-login
-          localStorage.removeItem('medifind_token');
-          localStorage.removeItem('medifind_user');
+          sessionStorage.removeItem('medifind_token');
+          sessionStorage.removeItem('medifind_user');
           setIsLoading(false);
           return;
         }
@@ -71,8 +71,8 @@ export const AuthProvider = ({ children }) => {
           setToken(storedToken);
           setUser(parsedUser);
         } else {
-          localStorage.removeItem('medifind_token');
-          localStorage.removeItem('medifind_user');
+          sessionStorage.removeItem('medifind_token');
+          sessionStorage.removeItem('medifind_user');
         }
       } catch {
         // Network error — allow offline usage with stored credentials
@@ -83,12 +83,12 @@ export const AuthProvider = ({ children }) => {
             setToken(storedToken);
             setUser(parsedUser);
           } else {
-            localStorage.removeItem('medifind_token');
-            localStorage.removeItem('medifind_user');
+            sessionStorage.removeItem('medifind_token');
+            sessionStorage.removeItem('medifind_user');
           }
         } catch {
-          localStorage.removeItem('medifind_token');
-          localStorage.removeItem('medifind_user');
+          sessionStorage.removeItem('medifind_token');
+          sessionStorage.removeItem('medifind_user');
         }
       } finally {
         // ✅ Session check complete — unblock routing
@@ -106,15 +106,15 @@ export const AuthProvider = ({ children }) => {
       ...userData,
       role: (userData.role || '').toUpperCase(),
     };
-    localStorage.setItem('medifind_token', userToken);
-    localStorage.setItem('medifind_user', JSON.stringify(normalizedUser));
+    sessionStorage.setItem('medifind_token', userToken);
+    sessionStorage.setItem('medifind_user', JSON.stringify(normalizedUser));
     setToken(userToken);
     setUser(normalizedUser);
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem('medifind_token');
-    localStorage.removeItem('medifind_user');
+    sessionStorage.removeItem('medifind_token');
+    sessionStorage.removeItem('medifind_user');
     setToken(null);
     setUser(null);
   }, []);

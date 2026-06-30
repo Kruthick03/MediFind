@@ -345,18 +345,33 @@ export default function NearbyPharmacies() {
                     </div>
 
                     <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.25rem', margin: 0 }}>
-                      <MapPin size={12} style={{ color: 'var(--text-muted)' }} /> {p.address} {p.city ? `• ${p.city}` : ""}
+                      <MapPin size={12} style={{ color: 'var(--text-muted)' }} /> {p.address}{p.city ? `, ${p.city}` : ""}{p.state ? `, ${p.state}` : ""}{p.pincode ? ` - ${p.pincode}` : ""}
                     </p>
 
                     <div style={{ display: "flex", gap: "0.75rem", fontSize: "0.75rem", color: "var(--text-muted)", paddingTop: "0.15rem" }}>
                       <span style={{ display: "flex", alignItems: "center", gap: "0.2rem" }}>
                         <Phone size={11} /> {p.phone || p.phoneNumber}
                       </span>
-                      {p.openTime && (
-                        <span style={{ display: "flex", alignItems: "center", gap: "0.2rem" }}>
-                          <Clock size={11} /> {p.openTime.slice(0, 5)} - {p.closeTime.slice(0, 5)}
+                      {p.is24Hour ? (
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', color: 'var(--success)', fontWeight: 'bold' }}>
+                          <Clock size={11} /> Open 24/7
                         </span>
-                      )}
+                      ) : p.openTime ? (
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                          <Clock size={11} /> {p.openTime.slice(0, 5)} - {p.closeTime.slice(0, 5)}
+                          <span style={{ 
+                            background: p.isOpenNow ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)', 
+                            color: p.isOpenNow ? '#10b981' : '#ef4444',
+                            padding: '0.05rem 0.3rem', 
+                            borderRadius: '4px',
+                            fontSize: '0.62rem',
+                            fontWeight: 'bold',
+                            marginLeft: '0.2rem'
+                          }}>
+                            {p.isOpenNow ? 'Open Now' : 'Closed'}
+                          </span>
+                        </span>
+                      ) : null}
                     </div>
                   </div>
 
@@ -382,7 +397,13 @@ export default function NearbyPharmacies() {
                       </button>
                       
                       <a
-                        href={getDirectionsUrl(userLocation?.lat, userLocation?.lng, p.latitude, p.longitude)}
+                        href={getDirectionsUrl(
+                          userLocation?.lat,
+                          userLocation?.lng,
+                          p.latitude,
+                          p.longitude,
+                          (p.name || p.pharmacyName) + ", " + p.address + (p.city ? ", " + p.city : "") + (p.state ? ", " + p.state : "") + (p.pincode ? " - " + p.pincode : "")
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}

@@ -114,6 +114,8 @@ public class PharmacyService {
                         .phone(p.getPhone())
                         .address(p.getAddress())
                         .city(p.getCity())
+                        .state(p.getState())
+                        .pincode(p.getPincode())
                         .latitude(p.getLatitude())
                         .longitude(p.getLongitude())
                         .distanceKm(p.getDistanceKm())

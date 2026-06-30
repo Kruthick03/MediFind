@@ -141,7 +141,7 @@ const Settings = () => {
     setTimeout(() => setSavedSuccess(''), 4000);
   };
 
-  const userStr = localStorage.getItem('medifind_user');
+  const userStr = sessionStorage.getItem('medifind_user');
   const user = userStr ? JSON.parse(userStr) : null;
 
   return (

@@ -3,7 +3,7 @@ import { getInventories, updateInventory, createInventory, deleteInventory, getP
 import { Edit2, Trash2, Plus, RefreshCw, Package, Check, ClipboardList } from 'lucide-react';
 
 const InventoryManagement = () => {
-  const userStr = localStorage.getItem('medifind_user');
+  const userStr = sessionStorage.getItem('medifind_user');
   const user = userStr ? JSON.parse(userStr) : null;
   const isOwner = user && user.role === 'PHARMACY_OWNER';
 

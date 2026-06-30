@@ -77,7 +77,7 @@ export default function PharmacyDetails() {
     setReviewSubmitError("");
     setReviewSubmitSuccess(false);
 
-    const token = localStorage.getItem("medifind_token");
+    const token = sessionStorage.getItem("medifind_token");
     if (!token) {
       setReviewSubmitError("You must be logged in to submit a review.");
       return;
@@ -126,7 +126,7 @@ export default function PharmacyDetails() {
     setReserveError("");
     setReserveSuccess("");
 
-    const token = localStorage.getItem("medifind_token");
+    const token = sessionStorage.getItem("medifind_token");
     if (!token) {
       setReserveError("You must be logged in to make a reservation hold.");
       return;
@@ -609,7 +609,8 @@ export default function PharmacyDetails() {
                   userLocation?.lat,
                   userLocation?.lng,
                   pharmacy.latitude,
-                  pharmacy.longitude
+                  pharmacy.longitude,
+                  pharmacy.name + ", " + pharmacy.address + (pharmacy.city ? ", " + pharmacy.city : "") + (pharmacy.state ? ", " + pharmacy.state : "") + (pharmacy.pincode ? " - " + pharmacy.pincode : "")
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

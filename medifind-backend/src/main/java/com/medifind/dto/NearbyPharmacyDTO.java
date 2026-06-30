@@ -18,6 +18,8 @@ public class NearbyPharmacyDTO {
     private String phone;
     private String address;
     private String city;
+    private String state;
+    private String pincode;
     private Double latitude;
     private Double longitude;
     private Double distanceKm;

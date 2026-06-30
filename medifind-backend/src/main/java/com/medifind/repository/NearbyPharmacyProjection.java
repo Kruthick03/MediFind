@@ -9,6 +9,8 @@ public interface NearbyPharmacyProjection {
     String getPhone();
     String getAddress();
     String getCity();
+    String getState();
+    String getPincode();
     Double getLatitude();
     Double getLongitude();
     Double getDistanceKm();

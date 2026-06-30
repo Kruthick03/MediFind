@@ -268,7 +268,7 @@ const WorkspaceButton = styled.button`
 `;
 
 const PharmacyDashboard = () => {
-  const userStr = localStorage.getItem('medifind_user');
+  const userStr = sessionStorage.getItem('medifind_user');
   const user = userStr ? JSON.parse(userStr) : null;
   const pharmacyId = user?.pharmacyId;
 

@@ -1,4 +1,4 @@
-cdimport React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getPharmacies, getMedicines } from '../services/api';
 import {
@@ -181,22 +181,22 @@ const Home = () => {
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       
       {/* ── 1. HERO SECTION ───────────────────────────────── */}
-      <section className="hero-section" style={{ padding: '4rem 1rem 3rem' }}>
-        <div className="hero-badge">
+      <section className="hero-section" style={{ padding: '2.5rem 1rem 1.5rem' }}>
+        <div className="hero-badge" style={{ marginBottom: '1rem' }}>
           <Activity size={13} className="heartbeat" />
           Hyperlocal Emergency Medicine Network
         </div>
 
-        <h1 style={{ fontSize: '3.2rem', fontWeight: 900, marginBottom: '1.25rem', fontFamily: 'var(--font-display)', lineHeight: 1.15 }}>
+        <h1 style={{ fontSize: 'clamp(1.8rem, 3.2vw + 0.5rem, 2.5rem)', fontWeight: 800, marginBottom: '0.75rem', fontFamily: 'var(--font-display)', lineHeight: 1.15, letterSpacing: '-0.02em' }}>
           Find <span className="hero-highlight">Life-Saving</span> Medicines <span style={{ color: 'var(--danger)' }}>Instantly</span>
         </h1>
 
-        <p className="hero-subtitle" style={{ maxWidth: '680px', margin: '0 auto 2.5rem', fontSize: '1.15rem', color: 'var(--text-secondary)' }}>
+        <p className="hero-subtitle" style={{ maxWidth: '520px', margin: '0 auto 1.5rem', fontSize: 'clamp(0.925rem, 1.2vw, 1.025rem)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
           Search medicines across nearby pharmacies, government stores, and emergency healthcare centers.
         </p>
 
         {/* Hero Actions: Search Focus & Location Navigation */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
           <button 
             onClick={() => {
               const inputEl = document.getElementById('main-search-input');
@@ -207,17 +207,17 @@ const Home = () => {
             }}
             className="btn btn-primary"
             style={{ 
-              padding: '0.85rem 2rem', 
-              fontSize: '1rem', 
+              padding: '0.6rem 1.25rem', 
+              fontSize: '0.9rem', 
               fontWeight: 700, 
               borderRadius: 'var(--radius-pill)',
               boxShadow: 'var(--shadow-primary)',
               display: 'flex',
               alignItems: 'center',
-              gap: '8px'
+              gap: '6px'
             }}
           >
-            <SearchIcon size={18} /> Search Medicine
+            <SearchIcon size={16} /> Search Medicine
           </button>
 
           <button 
@@ -239,25 +239,25 @@ const Home = () => {
             }}
             className="btn btn-outline"
             style={{ 
-              padding: '0.85rem 2rem', 
-              fontSize: '1rem', 
+              padding: '0.6rem 1.25rem', 
+              fontSize: '0.9rem', 
               fontWeight: 700, 
               borderRadius: 'var(--radius-pill)',
               background: 'var(--bg-card)',
               display: 'flex',
               alignItems: 'center',
-              gap: '8px'
+              gap: '6px'
             }}
           >
-            <MapPin size={18} style={{ color: 'var(--primary)' }} /> Use My Location
+            <MapPin size={16} style={{ color: 'var(--primary)' }} /> Use My Location
           </button>
         </div>
 
         {/* Search Input Box */}
-        <div className="search-container" style={{ maxWidth: '600px', margin: '0 auto' }}>
+        <div className="search-container" style={{ maxWidth: '520px', margin: '0 auto' }}>
           <form onSubmit={handleSearchSubmit}>
             <div className="search-input-wrapper" style={{ boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border)' }}>
-              <SearchIcon className="search-icon-inside" size={20} />
+              <SearchIcon className="search-icon-inside" size={18} />
               <input
                 id="main-search-input"
                 type="text"
@@ -268,7 +268,7 @@ const Home = () => {
                 autoComplete="off"
               />
               <button id="main-search-btn" type="submit" className="search-button">
-                <SearchIcon size={16} />
+                <SearchIcon size={14} />
                 Search
               </button>
             </div>
